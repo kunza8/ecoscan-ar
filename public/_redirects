@@ -1,0 +1,13 @@
+# SPA Redirects for EcoScan AR
+# Handle client-side routing for React Router
+
+# Redirect all routes to index.html for SPA
+/*    /index.html   200
+
+# API redirects (if needed in the future)
+/api/*  /api/:splat  200
+
+# Security redirects
+/admin    /   301
+/.env     /   301
+/.git/*   /   301

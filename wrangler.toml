@@ -1,0 +1,24 @@
+# Enhanced Cloudflare Pages Configuration for EcoScan AR
+
+name = "ecoscan-ar"
+compatibility_date = "2024-10-01"
+pages_build_output_dir = "build"
+
+[env.production]
+name = "ecoscan-ar"
+
+[env.preview]
+name = "ecoscan-ar-preview"
+
+# Enhanced Environment Variables
+[env.production.vars]
+ENVIRONMENT = "production"
+NODE_ENV = "production"
+REACT_APP_ENV = "production"
+REACT_APP_VERSION = "1.2.0"
+
+[env.preview.vars]
+ENVIRONMENT = "preview"
+NODE_ENV = "development"
+REACT_APP_ENV = "preview"
+REACT_APP_VERSION = "1.2.0-preview"

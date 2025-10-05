@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="AI-powered waste classification with AR overlay" />
+
+    <!-- Enhanced SEO and PWA Meta Tags -->
+    <meta name="keywords" content="waste classification, AI, AR, recycling, sustainability, environmental" />
+    <meta name="author" content="EcoScan AR Team" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Performance Hints -->
+    <link rel="preconnect" href="https://vision.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+
+    <!-- Progressive Web App -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="application-name" content="EcoScan AR" />
+    <meta name="apple-mobile-web-app-title" content="EcoScan AR" />
+
+    <!-- Stable Cache Control -->
+    <meta http-equiv="Cache-Control" content="public, max-age=300" />
+
+    <!-- Version Control -->
+    <meta name="app-version" content="v1.4.0-stable" />
+
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <title>EcoScan AR - Smart Waste Classification</title>
+
+    <!-- Simple Performance Monitoring (Error-Free) -->
+    <script>
+      // Basic performance tracking without errors
+      window.addEventListener('load', function() {
+        try {
+          // Simple performance metrics
+          if (performance && performance.timing) {
+            const timing = performance.timing;
+            const loadTime = timing.loadEventEnd - timing.navigationStart;
+            console.log('Page Load Time:', loadTime + 'ms');
+          }
+        } catch (error) {
+          // Silently handle any errors
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+
+    <!-- Monitoring temporarily disabled to prevent errors -->
+    <!-- <script src="/monitoring.js"></script> -->
+
+    <!-- Service Worker Registration - Disabled Auto-Refresh -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js')
+            .then(function(registration) {
+              console.log('Service Worker registered successfully:', registration.scope);
+
+              // Silent update - no auto-refresh
+              registration.addEventListener('updatefound', () => {
+                const newWorker = registration.installing;
+                newWorker.addEventListener('statechange', () => {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    // Just log the update, don't auto-reload
+                    console.log('New version available. Refresh manually to update.');
+                  }
+                });
+              });
+            })
+            .catch(function(error) {
+              console.log('Service Worker registration failed:', error);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
